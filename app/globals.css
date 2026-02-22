@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --neon-red: #ff4d6d;
+    --neon-blue: #247bff;
+    --neon-purple: #a855f7;
+    --neon-cyan: #22d3ee;
+    --neon-pink: #f472b6;
+    --bg: #060d18;
+    --bg-glass: rgba(6, 13, 24, 0.88);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-bright: rgba(255, 255, 255, 0.14);
+    --text-primary: #e8f0ff;
+    --text-muted: #6b7fa3;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body,
+#__next {
+    height: 100%;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow: hidden;
+}
+
+/* MapLibre reset */
+.maplibregl-map {
+    font: inherit;
+}
+
+.maplibregl-ctrl-attrib {
+    font-size: 10px;
+    opacity: 0.5;
+}
+
+.maplibregl-ctrl-group {
+    background: var(--bg-glass) !important;
+    border: 1px solid var(--border-bright) !important;
+    backdrop-filter: blur(12px);
+    border-radius: 8px !important;
+    overflow: hidden;
+}
+
+.maplibregl-ctrl-group button {
+    background: transparent !important;
+    color: var(--text-muted) !important;
+    border: none !important;
+}
+
+.maplibregl-ctrl-group button:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Marker pulse */
+@keyframes markerPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 currentColor;
+    }
+
+    50% {
+        transform: scale(1.12);
+        box-shadow: 0 0 0 6px transparent;
+    }
+}
+
+.pin-marker-active {
+    animation: markerPulse 1.5s ease-in-out infinite;
+}
+
+/* Route line */
+@keyframes dashFlow {
+    from {
+        stroke-dashoffset: 100;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* HUD callout box */
+.hud-box {
+    clip-path: polygon(0 0,
+            calc(100% - 14px) 0,
+            100% 14px,
+            100% 100%,
+            14px 100%,
+            0 calc(100% - 14px));
+}
